@@ -1,18 +1,32 @@
-import { hasFormSubmit } from '@testing-library/user-event/dist/utils'
 import React from 'react'
+import { useForm } from 'react-hook-form'
 
 export default function SearchProduct() {
 
+  const { register, handleSubmit } = useForm();
+
+  const collectFormData = (data) => {
+    console.log(data);
+  };
+
   return (
     <div>
-    
-    <form onSubmit={onFormSubmit(collectFormData)}>
-            <d className="mb-3 d flex">
-                <input type="text" className="form-control" placeholder='Enter Product Name'/>
-                {...register("productName", {required:true, message:"username is required"})}
-                </d>
-            <button type="submit" className="btn btn-primary">Submit</button>
-    </form>
+      <form onSubmit={handleSubmit(collectFormData)}>
+        <div className="mb-3 d-flex">
+          <input 
+            type="text"
+            className="form-control"
+            placeholder="Enter Product Name"
+            {...register("productName", { 
+              required: "Product name is required" 
+            })}
+          />
+        </div>
+
+        <button type="submit" className="btn btn-primary">
+          Submit
+        </button>
+      </form>
     </div>
   )
 }
