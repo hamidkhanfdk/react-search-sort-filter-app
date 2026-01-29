@@ -1,4 +1,5 @@
-import React, { use, useEffect, useState } from 'react'
+//import React, { use, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react' //here removed use
 import DisplayProduct from './DisplayProduct'
 import useFetch from '../customHooks/useFetch'
 import FilterProducts from './FilterProducts'
@@ -12,11 +13,11 @@ export default function FetchProducts() {
 
   let [category, setCategory] = useState("all")
   let [sortOrder, setSortOrder] = useState(null) //later asc or desc
-  let [productName, setProductName]=useState(null)
+  let [productName, setProductName] = useState(null)
   useEffect(()=>
     {
       let url = "https://dummyjson.com/products"
-      if(category!="all")
+      if(category!=="all") //changed != TO !==
       {
         url = `https://dummyjson.com/products/category/${category}`
       }
@@ -24,8 +25,9 @@ export default function FetchProducts() {
       {
         url+=`?sortBy=price&order=${sortOrder}`
       }
-      if(productName){
-        url=`https://dummyjson.com/products/search?q=${productName}`
+      if(productName)
+      {
+        url = `https://dummyjson.com/products/search?q=${productName}`
       }
       setAPI(url)
     },[category, sortOrder,productName])
@@ -40,7 +42,9 @@ export default function FetchProducts() {
     flag==='reset'?setSortOrder(null):setSortOrder(flag)
     
   }
-  function searchProductsByName(productName){
+
+  function searchProductsByName(productName)
+  {
     setProductName(productName)
   }
 
@@ -54,10 +58,7 @@ export default function FetchProducts() {
                 <SortProduct sortProductsByPriceFunction={sortProductsByPrice}/>
           </div>
           <div className="col-4">
-                <FilterProducts />
-          </div>
-          <div className="col-4">
-            < SearchProduct searchProductsByNameFunction={searchProductsByName}/>
+                <SearchProduct searchProductsByNameFunction={searchProductsByName}/>
           </div>
   
       </div>
